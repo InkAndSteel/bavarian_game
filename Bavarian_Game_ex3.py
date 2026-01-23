@@ -21,6 +21,8 @@ TABLE_HEIGHT = int(SCREEN_HEIGHT * 0.9)
 FREE_ZONE_RADIUS = 110
 START_POS = (SCREEN_WIDTH // 2, SCREEN_HEIGHT - FREE_ZONE_RADIUS - 10)
 
+print(START_POS)
+
 # Colors
 WHITE = (255, 255, 255)
 DARK_GREEN = (0, 100, 0)
@@ -232,7 +234,7 @@ def calculate_score():
             display_message("Too far!")
 
         # Append trial position and current block number
-        trial_positions.append((current_block, pint_pos[0], pint_pos[1]))
+        trial_positions.append((current_block, feedback_type, pint_pos[0], pint_pos[1]))
         reset_pint()
         handle_trial_end()
 
@@ -354,20 +356,20 @@ block_structure = [
     {'feedback': None, 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
     {'feedback': None, 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
-    # ADD Trajectory feedback
-    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
-    {'feedback': "trajectory", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
-    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    # ADD rl feedback
+    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    {'feedback': "rl", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
+    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
     # ADD End position feedback
     {'feedback': "endpos", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
     {'feedback': "endpos", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
     {'feedback': "endpos", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
-    # ADD RL feedback
-    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
-    {'feedback': "rl", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
-    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    # ADD trajectory feedback
+    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    {'feedback': "trajectory", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
+    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 ]
 
 current_block = 1
@@ -436,10 +438,12 @@ while running:
         pt_info_text = font.render(f"Perturbation:{perturbation_active}", True, BLACK)
         pf_info_text = font.render(f"Perturbation_force:{perturbation_force}", True, BLACK)
         tib_text = font.render(f"Trial_in_block: {trial_in_block}", True, BLACK)
+        mouse_info_text = font.render(f"Mouse_Pos: {pygame.mouse.get_pos()}", True, BLACK)
         screen.blit(fb_info_text, (10, 60))
         screen.blit(pt_info_text, (10, 90))
         screen.blit(pf_info_text, (10, 120))
         screen.blit(tib_text, (10, 150))
+        screen.blit(mouse_info_text, (10, 180))
 
     pygame.display.flip()
     clock.tick(60)
@@ -458,6 +462,6 @@ feedback_blocks = {
 name = "trial_positions"+ datetime.datetime.now().strftime("%Y%m%d_%H%M%S") + ".csv"
 with open(name, mode='w', newline='') as file:
     writer = csv.writer(file)
-    writer.writerow(['Block_number', 'X_Position', 'Y_Position'])
+    writer.writerow(['Block_number', "Feedback_type", 'X_Position', 'Y_Position'])
     for pos in trial_positions:
         writer.writerow(pos)
