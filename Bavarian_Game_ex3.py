@@ -15,6 +15,8 @@ screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 SCREEN_WIDTH, SCREEN_HEIGHT = screen.get_size()
 pygame.display.set_caption("Beer Pint Game")
 
+print(f"Screen dimensions: {SCREEN_WIDTH}x{SCREEN_HEIGHT}")
+
 # Constants
 TABLE_WIDTH = SCREEN_WIDTH - 100
 TABLE_HEIGHT = int(SCREEN_HEIGHT * 0.9)
