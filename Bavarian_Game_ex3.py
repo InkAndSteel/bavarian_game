@@ -356,20 +356,20 @@ block_structure = [
     {'feedback': None, 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
     {'feedback': None, 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
-    # ADD rl feedback
-    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
-    {'feedback': "rl", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
-    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    # ADD trajectory feedback
+    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    {'feedback': "trajectory", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
+    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
     # ADD End position feedback
     {'feedback': "endpos", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
     {'feedback': "endpos", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
     {'feedback': "endpos", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 
-    # ADD trajectory feedback
-    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
-    {'feedback': "trajectory", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
-    {'feedback': "trajectory", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    # ADD rl feedback
+    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
+    {'feedback': "rl", 'perturbation': True, 'gradual': True, 'num_trials': 30, 'initial_force': 0.2, 'sudden_force': 2.0},  # 30 trials with gradual perturbation
+    {'feedback': "rl", 'perturbation': False, 'gradual': False, 'num_trials': 10},  # 10 trials without perturbation
 ]
 
 current_block = 1
